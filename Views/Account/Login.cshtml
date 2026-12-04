@@ -1,0 +1,21 @@
+@model LogInCredentials
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="text-center">
+	<h1 class="display-4">Login</h1>
+	<p>You must log in to create or modify notes.</p>
+
+</div>
+
+<form method="post">
+	<label asp-for="Username"></label>
+	<input asp-for="Username" />
+
+	<label asp-for="Password"></label>
+	<input asp-for="Password" type="password" />
+
+	<button type="submit">Sign in</button>
+	<div asp-validation-summary="All"></div>
+</form>

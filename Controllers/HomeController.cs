@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using AspNotesManager.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace AspNotesManager.Controllers;
 
@@ -11,7 +12,8 @@ public class HomeController : Controller
 		return View();
 	}
 
-	public IActionResult Privacy()
+	[Authorize]
+	public IActionResult Create()
 	{
 		return View();
 	}
