@@ -3,8 +3,7 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Dashboard</h1>
 </div>
 
 @if (User.Identity?.IsAuthenticated == true)
@@ -14,4 +13,11 @@
 else
 {
 	<p>You are not signed</p>
+}
+
+@foreach (NoteRecord note in NoteManager.GetNotes())
+{
+	<h2>@note.Title</h2>
+	<p>@note.Content</p>
+	<img src="@note.ImagePath" />
 }

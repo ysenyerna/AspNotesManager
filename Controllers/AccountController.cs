@@ -44,18 +44,12 @@ public class AccountController : Controller
 		return RedirectToAction("Index", "Home");
 	}
 
-	// Open logout page
-	[HttpGet]
-	public IActionResult Logout()
-	{
-		return View();
-	}
-
 	// Perform logout
 	[HttpPost]
-	public IActionResult LogOut()
+	public IActionResult Logout()
 	{
 		HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
 		return RedirectToAction("Index", "Home");
 	}
+
 }
