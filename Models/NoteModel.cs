@@ -17,4 +17,5 @@ public class NoteModel
 	[Required] public required string Title { get; set; }
 	[Required] public required string Content { get; set; }
 	public IFormFile? Image { get; set; }
+	public int? Id { get; set; }
 }

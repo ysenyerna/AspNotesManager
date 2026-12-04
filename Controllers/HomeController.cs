@@ -33,36 +33,57 @@ public class HomeController : Controller
 		if (!ModelState.IsValid)
 			return View();
 
-		// Validate the image
-		bool hasImage = note.Image is not null && note.Image.Length > 0;
-		if (hasImage)
-		{
-			if (note.Image!.Length >= NoteModel.maxImageFileSize)
-			{
-				return View();
-			}
-			var ext = Path.GetExtension(note.Image.FileName);
-			if (ext != ".png" && ext != ".jpg")
-			{
-				return View();
-			}
-		}
-
-		// Create the note record
-		NoteRecord newNote = new() { Title = note.Title, Content = note.Content };
+		// Assign an ID
 		var notes = NoteManager.GetNotes();
-		newNote.Id = notes.Count == 0 ? 0 : notes.Last().Id + 1;
+		var id = notes.Count == 0 ? 0 : notes.Last().Id + 1;
 
-		// Write the image to disk
-		if (hasImage)
+		// Validate and create the note
+		if (!ValidateNote(note, id, out var newNote))
 		{
-			var filePath = Path.Combine("uploads", "note-attachement-" + newNote.Id);
-			using var stream = System.IO.File.Create(Path.Combine(_env.WebRootPath, filePath));
-			note.Image!.CopyTo(stream);
-			newNote.ImagePath = filePath;
+			return View();
 		}
+		NoteManager.AddNote(newNote!);
 
-		NoteManager.AddNote(newNote);
+		return RedirectToAction("Index", "Home");
+	}
+
+	// Delete a note
+	[HttpPost]
+	public IActionResult DeleteNote(int id)
+	{
+		NoteManager.DeleteNote(id, _env.WebRootPath);
+		return RedirectToAction("Index", "Home");
+	}
+
+	// Open update page
+	[HttpGet]
+	public IActionResult Update(int id)
+	{
+		var note = NoteManager.GetNoteById(id);
+		if (note is null)
+			return RedirectToAction("Index", "Home");
+		
+		NoteModel model = new()
+		{
+			Id = note.Id,
+			Title = note.Title,
+			Content = note.Content,
+		};
+		return View(model);
+	}
+
+	// Apply updates to note
+	[HttpPost]
+	public IActionResult Update(NoteModel note)
+	{
+		if (!ModelState.IsValid)
+			return View();
+
+		if (!ValidateNote(note, note.Id!.Value, out var newNote))
+		{
+			return View();
+		}
+		NoteManager.UpdateNote(newNote!, _env.WebRootPath);
 
 		return RedirectToAction("Index", "Home");
 	}
@@ -71,5 +92,41 @@ public class HomeController : Controller
 	public IActionResult Error()
 	{
 		return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+	}
+
+
+	// Validates a note model and creates a note record
+	private bool ValidateNote(NoteModel note, int id, out NoteRecord? newNote)
+	{
+		newNote = null;
+		// Validate the image
+		bool hasImage = note.Image is not null && note.Image.Length > 0;
+		string imgExt = "";
+		if (hasImage)
+		{
+			if (note.Image!.Length >= NoteModel.maxImageFileSize)
+			{
+				return false;
+			}
+			imgExt = Path.GetExtension(note.Image.FileName);
+			if (imgExt != ".png" && imgExt != ".jpg")
+			{
+				return false;
+			}
+		}
+
+		// Create the note record
+		newNote = new() { Id = id, Title = note.Title, Content = note.Content };
+
+		// Write the image to disk
+		if (hasImage)
+		{
+			var filePath = Path.Combine("uploads", "note-attachement-" + newNote.Id + imgExt);
+			using var stream = System.IO.File.Create(Path.Combine(_env.WebRootPath, filePath));
+			note.Image!.CopyTo(stream);
+			newNote.ImagePath = filePath;
+		}
+
+		return true;
 	}
 }

@@ -29,6 +29,60 @@ public static class NoteManager
 		GetNotes();
 		_notes.Add(newNote);
 
+		WriteJson();
+	}
+
+	// Returns a note record by ID
+	public static NoteRecord? GetNoteById(int id)
+	{
+		GetNotes();
+		return _notes.FirstOrDefault(n => n.Id == id);
+	}
+
+	// Updates an existing note 
+	public static void UpdateNote(NoteRecord note, string webRootPath)
+	{
+		GetNotes();
+		var existingNote = GetNoteById(note.Id);
+		if (existingNote is null)
+			return;
+
+		existingNote.Title = note.Title;
+		existingNote.Content = note.Content;
+		var oldImgPath = existingNote.ImagePath;
+		existingNote.ImagePath = note.ImagePath;
+		WriteJson();
+
+		// Delete the old image
+		if (oldImgPath is not null && existingNote.ImagePath is null)
+		{
+			File.Delete(Path.Combine(webRootPath, oldImgPath));
+		}
+	}
+
+	// Delete a note by ID
+	public static void DeleteNote(int id, string webRootPath)
+	{
+		GetNotes();
+		// Find the note
+		var note = _notes.FirstOrDefault(n => n.Id == id);
+		if (note is null)
+			return;
+
+		// Remove the note and rewrite JSON
+		_notes.Remove(note);
+		WriteJson();
+		// Delete the image
+		if (note.ImagePath != null)
+		{
+			File.Delete(Path.Combine(webRootPath, note.ImagePath));
+		}
+		
+	}
+
+	// Writes note data to JSON file
+	private static void WriteJson()
+	{
 		var newJson = JsonSerializer.Serialize(_notes, serializerOptions);
 		File.WriteAllText(filePath, newJson);
 		_jsonChanged = true;
