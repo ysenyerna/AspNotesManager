@@ -1,15 +1,21 @@
+const string appVersion = "1.0";
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Add authentication
+// Authentication service
 builder.Services.AddAuthentication("Cookies") 
 	.AddCookie("Cookies", options => { options.LoginPath = "/Account/Login"; }); 
 
-// Add site options
+// Site options service
 builder.Services.Configure<SiteOptions>(
 	builder.Configuration.GetSection("SiteOptions"));
+
+// Logging service
+builder.Logging.ClearProviders(); 
+builder.Logging.AddProvider( new FileLoggerProvider($"logs/app-{DateTime.Today:MM-dd-yy}.log"));
 
 var app = builder.Build();
 
@@ -20,6 +26,9 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// Custom logging middleware
+app.UseMiddleware<RequestLogMiddleware>();
 
 app.UseHttpsRedirection();
 app.UseRouting();
@@ -34,5 +43,8 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// Configure API endpoints
+app.MapGet("/api/notes", () => Results.Ok(NoteManager.GetNotes()));
+app.MapGet("/health", () => Results.Ok(new { status = "Healthy", version = appVersion, }));
 
 app.Run();
