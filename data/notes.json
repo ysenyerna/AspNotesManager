@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "Id": 0,
+    "Title": "Hello World!",
+    "Content": "Welcome to my note manager website. On this website, you create, update, delete, and view notes. These notes can also have image attachments. However, in order to create or modify notes, you must be signed in.",
+    "ImagePath": null
+  },
+  {
+    "Id": 1,
+    "Title": "Example Note",
+    "Content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum",
+    "ImagePath": "uploads/note-attachement-1.jpg"
+  }
+]

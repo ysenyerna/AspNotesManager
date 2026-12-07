@@ -22,6 +22,11 @@ public class AccountController : Controller
 	[HttpPost]
 	public IActionResult Login(LogInCredentials login)
 	{
+		if (!ModelState.IsValid)
+		{
+			ModelState.AddModelError("", "Please fill in username and password.");
+			return View();
+		}
 		var user = UserModel.Validate(login.Username, login.Password);
 		if (user is null)
 		{

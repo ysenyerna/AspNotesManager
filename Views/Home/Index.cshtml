@@ -8,40 +8,36 @@
     <h1 class="display-4">Dashboard</h1>
 </div>
 
-@if (User.Identity?.IsAuthenticated == true)
-{
-	<p>You are signed in</p>
-}
-else
-{
-	<p>You are not signed</p>
-}
-
 @foreach (NoteRecord note in NoteManager.GetNotes())
 {
-	<div style="border-bottom:1px solid black">
-		<h2>@note.Title</h2>
-		<p>@note.Content</p>
-		
-		@if (Options.Value.DisplayImages)
-		// Only display images if the option is set to true
-		{
-			<img style="margin:5px" src="@note.ImagePath" />
-		}
+	<div class="note-container">
+		<h2 class="note-heading">@note.Title</h2>
+		<div class="note-content-container">
+			<p>@note.Content</p>
+			
+			@if (Options.Value.DisplayImages && @note.ImagePath is not null)
+			{
+				<img class="note-image" src="@note.ImagePath" />
+			}
+
+		</div>
+
 
 		@if (User.Identity?.IsAuthenticated == true)
 		// Show update and delete options only if the user is logged in 
 		{
-			<form asp-controller="Home" asp-action="Update" method="get">
-				<input type="hidden" name="id" value="@note.Id" />
-				<button type="submit">Update</button>
-			</form>
+			<div class="note-button-container">
+				<form asp-controller="Home" asp-action="Update" method="get">
+					<input type="hidden" name="id" value="@note.Id" />
+					<button class="note-button" type="submit">Update</button>
+				</form>
 
-			<form asp-controller="Home" asp-action="DeleteNote" method="post"
-				onsubmit="return confirm('Are you sure you want to delete this note?')">
-				<input type="hidden" name="id" value="@note.Id" />
-				<button type="submit">Delete</button>
-			</form>
+				<form asp-controller="Home" asp-action="DeleteNote" method="post"
+					onsubmit="return confirm('Are you sure you want to delete this note?')">
+					<input type="hidden" name="id" value="@note.Id" />
+					<button class="note-button" type="submit">Delete</button>
+				</form>
+			</div>
 		}
 	</div>
 

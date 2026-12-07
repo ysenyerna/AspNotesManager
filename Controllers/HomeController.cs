@@ -31,15 +31,19 @@ public class HomeController : Controller
 	public IActionResult Create(NoteModel note)
 	{
 		if (!ModelState.IsValid)
+		{
+			ModelState.AddModelError("", "Please fill in title and content.");
 			return View();
+		}
 
 		// Assign an ID
 		var notes = NoteManager.GetNotes();
 		var id = notes.Count == 0 ? 0 : notes.Last().Id + 1;
 
 		// Validate and create the note
-		if (!ValidateNote(note, id, out var newNote))
+		if (!ValidateNote(note, id, out var newNote, out var err))
 		{
+			ModelState.AddModelError("", err);
 			return View();
 		}
 		NoteManager.AddNote(newNote!);
@@ -77,10 +81,14 @@ public class HomeController : Controller
 	public IActionResult Update(NoteModel note)
 	{
 		if (!ModelState.IsValid)
-			return View();
-
-		if (!ValidateNote(note, note.Id!.Value, out var newNote))
 		{
+			ModelState.AddModelError("", "Please fill in title and content.");
+			return View();
+		}
+
+		if (!ValidateNote(note, note.Id!.Value, out var newNote, out var err))
+		{
+			ModelState.AddModelError("", err);
 			return View();
 		}
 		NoteManager.UpdateNote(newNote!, _env.WebRootPath);
@@ -96,8 +104,9 @@ public class HomeController : Controller
 
 
 	// Validates a note model and creates a note record
-	private bool ValidateNote(NoteModel note, int id, out NoteRecord? newNote)
+	private bool ValidateNote(NoteModel note, int id, out NoteRecord? newNote, out string errMsg)
 	{
+		errMsg = "";
 		newNote = null;
 		// Validate the image
 		bool hasImage = note.Image is not null && note.Image.Length > 0;
@@ -106,11 +115,13 @@ public class HomeController : Controller
 		{
 			if (note.Image!.Length >= NoteModel.maxImageFileSize)
 			{
+				errMsg = "Image must be less than 2 MB";
 				return false;
 			}
 			imgExt = Path.GetExtension(note.Image.FileName);
 			if (imgExt != ".png" && imgExt != ".jpg")
 			{
+				errMsg = "Image must be .png or .jpg.";
 				return false;
 			}
 		}

@@ -29,3 +29,65 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Dashboard styling */
+.note-container {
+	padding: 10px 16px;
+	border:1px solid rgb(170, 170, 170);
+	border-radius:5px;
+	margin: 10px 0;
+}
+
+.note-heading {
+	text-align:center;
+}
+
+.note-image {
+	border-radius: 5px;
+	width:100%;
+	max-width:250px;
+	height:auto;
+	flex: 0 0 250px;
+}
+
+.note-content-container {
+	display:flex;
+	align-items:center;
+	gap:6px;
+	margin:10px 0;
+}
+
+.note-button-container {
+	display:flex;
+	justify-content: flex-end;
+	gap:12px;
+}
+
+.note-button {
+	border-radius:5px;
+	width:75px;
+}
+
+/* Form styling */
+.form-container {
+	padding: 10px 16px;
+	border:1px solid rgb(149, 149, 149);
+	box-shadow: 4px 4px 4px rgb(0, 0, 0, 0.2) ;
+	border-radius:5px;
+	margin: 10px 0;
+}
+
+.form-item {
+	width:100%;
+	margin: 4px 0;
+}
+
+.form-text-input {
+	width:100%;
+	margin-bottom:15px;
+}
+
+.form-label {
+	font-size:14pt;
+	font-weight: 400;
+}

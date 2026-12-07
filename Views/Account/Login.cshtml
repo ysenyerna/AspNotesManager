@@ -9,13 +9,22 @@
 
 </div>
 
-<form method="post">
-	<label asp-for="Username"></label>
-	<input asp-for="Username" />
+<form class="form-container" method="post">
+	<div class="form-item">
+		<label class="form-label" asp-for="Username"></label>
+		<input class="form-text-input" asp-for="Username" />
+	</div>
 
-	<label asp-for="Password"></label>
-	<input asp-for="Password" type="password" />
+	<div class="form-item">
+		<label class="form-label" asp-for="Password"></label>
+		<input class="form-text-input" asp-for="Password" type="password" />
+	</div>
 
-	<button type="submit">Sign in</button>
-	<div asp-validation-summary="All"></div>
+	<div class="form-item">
+		<button class="note-button" type="submit">Sign in</button>
+	</div>
+
+	<div class="form-item">
+		<div asp-validation-summary="ModelOnly"></div>
+	</div>
 </form>

@@ -4,29 +4,31 @@
 }
 
 <div class="text-center">
-	<h1 class="display-4">Add a New Note</h1>
-
+	<h1 class="display-4">Create Note</h1>
+	<p>Add a new note with a title, text content, and an optional image.</p>
 </div>
 
-<form method="post" enctype="multipart/form-data">
-	<div>
-		<label asp-for="Title"></label>
-		<br />
-		<input asp-for="Title" />
+<form class="form-container" method="post" enctype="multipart/form-data">
+	<div class="form-item">
+		<label class="form-label" asp-for="Title"></label>
+		<input class="form-text-input" asp-for="Title" />
 	</div>
 
-	<div>
-		<label asp-for="Content"></label>
-		<br />
-		<input asp-for="Content" />
+	<div class="form-item">
+		<label class="form-label" asp-for="Content"></label>
+		<textarea class="form-text-input" asp-for="Content"></textarea>
 	</div>
 
-	<div>
-		<label asp-for="Image">Image (.jpg or .png; under 2 MB</label>
-		<br />
-		<input type="file" accept=".jpg,.png,image/jpeg,image/png" asp-for="Image" />
+	<div class="form-item">
+		<label class="form-label" asp-for="Image">Image (.jpg or .png; under 2 MB)</label>
+		<input class="form-text-input" type="file" accept=".jpg,.png,image/jpeg,image/png" asp-for="Image" />
 	</div>
 
-	<button type="submit">Confirm</button>
-	<div asp-validation-summary="All"></div>
+	<div class="form-item">
+		<button class="note-button" type="submit">Confirm</button>
+	</div>
+
+	<div class="form-item">
+		<div asp-validation-summary="ModelOnly"></div>
+	</div>
 </form>
